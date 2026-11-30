@@ -21,6 +21,38 @@ ______________________
 [Chapter 05 - Errors](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_05)<br><br>
 [Chapter 06 - Writing a Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_06)<br><br>
 [Chapter 07 - Completing A Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_07)<br><br>
+[Chapter 08 - Technicalities: Functions, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_08)<br><br>
+<br><br>
+
+
+## Notable Implementations
+
+### [Rock, Paper, Scissors](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
+The classic game Rock, Paper, Scissors.<br>
+Retains the score of the computer and the user, terminating when the user wishes and displaying the result (who won, total points, etc).<br>
+See exercise_10.cpp<br>
+#### Key Implementations
+- Switch statements.<br>
+- Descriptive comments (to make sections clearer).<br>
+
+
+### [Number Guessing Game](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
+The user thinks of a number and the computer tries to guess it.<br>
+Uses a binary-search-like algorithm to find the user's number.<br>
+See exercise_4.cpp<br>
+#### Key Implementations
+- Binary search style implementation.<br>
+- Dynamic for all user inputs (within 1 to 100).<br>
+
+
+### [Bulls And Cows Game](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_05)<br>
+Implementation of the code-breaking mind / paper and pencil game.<br>
+Player guesses a randomly generated four-digit code.<br>
+See exercise_12.cpp<br>
+#### Key Implementations
+- Uses seeds to generate different codes.<br>
+- Includes error checking.<br>
+- Uses throw / catch statements.<br>
 <br><br>
 
 
