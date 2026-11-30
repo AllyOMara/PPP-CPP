@@ -43,8 +43,17 @@ See exercise_4.cpp<br>
 #### Key Implementations
 - Binary search style implementation.<br>
 - Dynamic for all user inputs (within 1 to 100).<br>
-<br><br>
 
+
+### [Bulls And Cows Game](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_05)<br>
+Implementation of the code-breaking mind / paper and pencil game.<br>
+Player guesses a randomly generated four-digit code.<br>
+See exercise_12.cpp<br>
+#### Key Implementations
+- Uses seeds to generate different codes.<br>
+- Includes error checking.<br>
+- Uses throw / catch statements.<br>
+<br><br>
 
 
 ## References
