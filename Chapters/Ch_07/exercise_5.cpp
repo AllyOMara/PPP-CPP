@@ -1,4 +1,4 @@
-// Provide named constants that you really can't change the value of.
+// Modify Token_stream::get() to return Token(print) when it sees a newline.
 
 
 #include "std_lib_facilities.h"
