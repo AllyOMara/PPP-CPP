@@ -25,6 +25,28 @@ ______________________
 <br><br>
 
 
+## Notable Implementations
+
+### [Rock, Paper, Scissors](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
+The classic game Rock, Paper, Scissors.<br>
+Retains the score of the computer and the user, terminating when the user wishes and displaying the result (who won, total points, etc).<br>
+See exercise_10.cpp<br>
+#### Key Implementations
+- Switch statements.<br>
+- Descriptive comments (to make sections clearer).<br>
+
+
+### [Number Guessing Game](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
+The user thinks of a number and the computer tries to guess it.<br>
+Uses a binary-search-like algorithm to find the user's number.<br>
+See exercise_4.cpp<br>
+#### Key Implementations
+- Binary search style implementation.<br>
+- Dynamic for all user inputs (within 1 to 100).<br>
+<br><br>
+
+
+
 ## References
 Some useful resources on learning the C++ programming language can be found below.
 - [Programming: Principles and Practice Using C++ *2nd Ed* by Bjarne Stroustrup](https://www.amazon.com.au/Programming-Principles-Practice-Using-C/dp/0321992784/ref=tmm_pap_swatch_0)<br><br>
