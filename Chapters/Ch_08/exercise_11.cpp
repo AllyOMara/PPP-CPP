@@ -9,8 +9,9 @@ and also computes the mean and the median.
 
 class emptyVector{};
 
-
-// METHOD 1: Using a struct to return results
+/*
+    METHOD 1: Using a struct to return results
+*/
 
 struct table {
 public:
@@ -36,7 +37,6 @@ bool checkOdd(int num) {
     if (num % 2 != 0) {return true;}  // Odd
     return false;  // Even
 }
-
 
 
 table processV(vector<int> v) {
@@ -71,3 +71,8 @@ catch (emptyVector) {
     cerr << "Input vector is empty.\n";
     keep_window_open();
 }
+
+
+/*
+    METHOD 2: Pass the results back through reference arguments
+*/
