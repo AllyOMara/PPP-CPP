@@ -39,7 +39,7 @@ bool checkOdd(int num) {
 }
 
 
-table processV(vector<int> v) {
+table processV1(vector<int> v) {
     table answer;
     int vSize = v.size();
     if (vSize == 0) {throw emptyVector{};}
@@ -61,18 +61,70 @@ table processV(vector<int> v) {
 }
 
 
+// int main()
+// try {
+//     table answers = processV1({1, 2, 3, 4, 5});
+//     answers.printValues();
+//     return 1;  // Success
+// }
+// catch (emptyVector) {
+//     cerr << "Input vector is empty.\n";
+//     keep_window_open();
+// }
+
+
+/*
+    METHOD 2: Pass the results back through reference arguments
+*/
+
+
+void processV2(double& max, double& min, double& mean, double& median, vector<int> list) {
+    int vSize = list.size();
+    if (vSize == 0) {throw emptyVector{};}
+    double sum = 0;
+    sort(list);
+    for (int i = 0; i < list.size(); ++i) {
+        int newNum = list[i];
+        if (newNum > max) {max = newNum;}  // Check largest
+        if (newNum < min) {min = newNum;}  // Check smallest
+        sum += newNum;
+    }
+    mean = sum / (vSize * 1.0);
+    if (!checkOdd(vSize)) { // Size is even
+        double first = list[floor(vSize * 1.0 / 2)];
+        double second = list[ceil(vSize * 1.0 / 2)];
+        median = (first + second) / 2.0;
+    } else {
+        median = list[floor(vSize / 2.0)];
+    }
+}
+
+
+void outputValues(const double& max, const double& min, const double& mean, const double& median) {
+    cout << "max: " << max << endl;
+    cout << "min: " << min << endl;
+    cout << "mean: " << mean << endl;
+    cout << "median: " << median << endl;
+}
+
+
 int main()
 try {
-    table answers = processV({1, 2, 3, 4, 5});
-    answers.printValues();
+    double max = -INFINITY;
+    double min = INFINITY;
+    double mean = 0;
+    double median = 0;
+    vector<int> list = {1, 2, 3, 4, 5};
+    processV2(max, min, mean, median, list);
+    outputValues(max, min, mean, median);
+    keep_window_open();
     return 1;  // Success
 }
 catch (emptyVector) {
     cerr << "Input vector is empty.\n";
     keep_window_open();
 }
-
-
-/*
-    METHOD 2: Pass the results back through reference arguments
-*/
+catch (...) {
+    cerr << "Something went wrong.\n";
+    keep_window_open();
+}
