@@ -29,7 +29,9 @@ ______________________
 
 ### [Rock, Paper, Scissors](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
 The classic game Rock, Paper, Scissors.<br>
-Retains the score of the computer and the user, terminating when the user wishes and displaying the result (who won, total points, etc).<br>
+Retains the score of the computer and the user, terminating when the<br>
+user wishes<br>
+and displaying the result (who won, total points, etc).<br>
 See exercise_10.cpp<br>
 #### Key Implementations
 - Switch statements.<br>
@@ -53,6 +55,18 @@ See exercise_12.cpp<br>
 - Uses seeds to generate different codes.<br>
 - Includes error checking.<br>
 - Uses throw / catch statements.<br>
+
+
+### [Calculator](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_07)<br>
+Simple calculator implementation.<br>
+Operations / features include: basic arithmetic (+, *, etc.); basic functions<br>
+(sqrt and pow); user-defined variables and constants; basic pre-defined<br>
+constants (e.g. pi and e).<br>
+See exercise_6.cpp<br>
+#### Key Implementations
+- Classes (Token, Token_stream).<br>
+- Constants (e.g. const char number = '8';) (avoids magic constants).<br>
+- Error handling (throw, catch, clean_up_mess()).<br>
 <br><br>
 
 
