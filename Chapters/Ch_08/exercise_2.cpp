@@ -1,5 +1,5 @@
 /*
-Write a function prin() that prints a vector of ints to cout.
+Write a function print() that prints a vector of ints to cout.
 Give it two arguments: a string for "lebelling" the output and a vector.
 */
 
