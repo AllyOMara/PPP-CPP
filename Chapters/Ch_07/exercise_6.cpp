@@ -46,6 +46,7 @@ const char print = ';';
 const char power = 'p';
 const char number = '8';
 const char constant = 'c';
+const char altprint = '\n';
 const char helpUpper = 'H';
 const char helpLower = 'h';
 const char squareRoot = 's';
@@ -53,8 +54,8 @@ const char squareRoot = 's';
 
 int factorial(int x)
 {
-    if (x == 0 || x == 1) return 1;
-    if (x < 0) error("Factoral of a negative number");
+    if (x == 0 || x == 1) {return 1;}
+    if (x < 0) {throw negativeFactorial{};}
     int ans = 1;
     int i = 1;
     while (i <= x) {
@@ -144,11 +145,17 @@ void Token_stream::ignore(char c)
 		full = false;
 		return;
 	}
+	if (full && altprint == buffer.kind) {
+		full = false;
+		return;
+	}
 	full = false;
 
 	char ch;
-	while (cin >> ch)
+	while (ch = cin.get()) {
 		if (ch == c) return;
+		if (ch == altprint) return;
+	}
 }
 
 
@@ -249,6 +256,10 @@ double primary()
 		{	double d = expression();
 		t = ts.get();
 		if (t.kind != ')') error("'(' expected");
+		Token t1 = ts.get();
+		if (t1.kind == fact && canFactorial && int(t.value) == t.value) return factorial(d);
+		if (t1.kind == fact && canFactorial && int(t.value) != t.value) throw factorialOfNonInt{};
+		else {ts.unget(t1); return d;}
 		break;
 		}
 		case '-':
