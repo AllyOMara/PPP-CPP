@@ -60,8 +60,8 @@ See exercise_12.cpp<br>
 ### [Calculator](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_07)<br>
 Simple calculator implementation.<br>
 Operations / features include: basic arithmetic (+, *, etc.); basic functions<br>
-(sqrt and pow); user-defined variables and constants; basic pre-defined<br>
-constants (e.g. pi and e).<br>
+(sqrt and pow); user-defined variables and constants; and basic<br>
+pre-defined constants (e.g. pi and e).<br>
 See exercise_6.cpp<br>
 #### Key Implementations
 - Classes (Token, Token_stream).<br>
