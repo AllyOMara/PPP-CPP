@@ -11,6 +11,8 @@
 
 
 constexpr int MAX_INT = 2147483647;
+
+
 class emptyVector{};
 
 
@@ -61,7 +63,6 @@ vector<int> processStrings(const vector<string>& list, table& answers) {
     vector<int> answerVector;
     answers.firstString = "";
     answers.lastString = "";
-    
     for (string word : list) {
         // Update answer vector
         int wordLen = getStringLength(word);
@@ -87,7 +88,6 @@ vector<int> processStrings(const vector<string>& list, table& answers) {
             answers.lastString = word;
         }
     }
-
     return answerVector;
 }
 
