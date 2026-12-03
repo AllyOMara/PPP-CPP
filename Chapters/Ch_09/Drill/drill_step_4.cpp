@@ -53,28 +53,28 @@ void Date::add_day(int n)
 {
     // increase dd by n days
     d += n;
-    if (y.year() < 1800 || y.year() > 2200) {throw invalidYear{};}
+    if (d < 1 || d > 31) {throw invalidDay{};}
 }
 
 
-// ostream& operator<<(ostream& os, Date& dd)
-// {
-//     Year year = dd.year();
-//     Month month = dd.month();
-//     return os   << '(' << year.year()
-//                 << ',' << dd.month()
-//                 << ',' << dd.day() << ')';
-// }
+ostream& operator<<(ostream& os, Date& dd)
+{
+    Year year = dd.year();
+    Month month = dd.month();
+    return os   << '(' << year.year()
+                << ',' << int(month)
+                << ',' << dd.day() << ')';
+}
 
 
 void f()
 {
     Date today{1978, 6, 25};
     // . . .
-    // cout << today << endl; // use today
+    cout << today << endl; // use today
     Date tomorrow = today;
     tomorrow.add_day(1);
-    // cout << tomorrow << '\n'; // use tomorrow
+    cout << tomorrow << '\n'; // use tomorrow
 }
 
 
