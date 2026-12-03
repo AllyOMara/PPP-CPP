@@ -31,7 +31,6 @@ private:
 };
 
 
-
 // simple Date (use Month type)
 class Date {
 public:
@@ -45,8 +44,6 @@ private:
     Month m;
     int d; // day
 };
-
-
 
 
 void Date::add_day(int n)
@@ -82,7 +79,12 @@ int main()
 try {
     f();
 }
-    catch (...) {
+catch (invalidDay) {
+    cerr << "Invalid assignment to day value in Date." << endl;
+    keep_window_open();
+    return 0;  // Fail
+}
+catch (...) {
     cerr << "Something went wrong." << endl;
     keep_window_open();
     return 0;  // Fail
