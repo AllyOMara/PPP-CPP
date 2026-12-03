@@ -29,7 +29,7 @@ ______________________
 ## Notable Implementations
 
 ### [Rock, Paper, Scissors](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_04)<br>
-The classic game Rock, Paper, Scissors.<br>
+Implementation of the classic game Rock, Paper, Scissors.<br>
 Retains the score of the computer and the user, terminating when the<br>
 user wishes<br>
 and displaying the result (who won, total points, etc).<br>
@@ -49,7 +49,8 @@ See exercise_4.cpp<br>
 
 
 ### [Bulls And Cows Game](https://github.com/AllyOMara/PPP-CPP/blob/main/Chapters/Ch_05)<br>
-Implementation of the code-breaking mind / paper and pencil game.<br>
+Implementation of the code-breaking mind / paper and pencil game<br>
+(also known as cows and bulls or pigs and bulls).<br>
 Player guesses a randomly generated four-digit code.<br>
 See exercise_12.cpp<br>
 #### Key Implementations
