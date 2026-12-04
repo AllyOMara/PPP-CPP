@@ -15,13 +15,66 @@ ______________________
 <br>
 
 ## Chapters
-[Chapter 02 - Hello, World!](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_02)<br><br>
-[Chapter 03 - Objects, Types, and Values](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_03)<br><br>
-[Chapter 04 - Computation](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_04)<br><br>
-[Chapter 05 - Errors](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_05)<br><br>
-[Chapter 06 - Writing a Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_06)<br><br>
-[Chapter 07 - Completing A Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_07)<br><br>
-[Chapter 08 - Technicalities: Functions, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_08)<br><br>
+[Chapter 02 - Hello, World!](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_02)
+- Compilation
+- Hello, World!
+- Output (cout)
+
+[Chapter 03 - Objects, Types, and Values](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_03)
+- Input (cin)
+- Variables
+- Types (string, int, double, char, bool)
+- Operations (+, *, etc.)
+- Objects
+- Type Safety (safe and unsafe conversions)
+
+[Chapter 04 - Computation](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_04)
+- constexpr
+- Operators (logic, etc.)
+- Conversions (e.g. int to double)
+- Statements (if, switch, while, for)
+- Functions (for organisation)
+- Vector (traversing, growing, types, etc.)
+
+[Chapter 05 - Errors](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_05)
+- Types of errors:
+  - Compile-Time Errors (syntax, type, non-errors)
+  - Link-Time and Run-Time Errors
+  - Logic Errors
+  - Range and Narrowing Errors
+- Resolving Run-Time Errors (caller or callee deals with errors)
+- Error Reporting (cerr, returning a 'bad' result indicator)
+- Exceptions (throw, catch, handling bad input)
+- Debugging and Testing
+- Pre- and Post-Conditions
+
+[Chapter 06 - Writing a Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_06)
+- Program Development (planning, drafting, writing, testing, etc.)
+- Classes (Token and Token_stream classes)
+- Grammars (for evaluating expressions)
+
+[Chapter 07 - Completing A Program](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_07)
+- User Interface (basic CLI)
+- Commenting
+- Handling Errors (but not terminating the program)
+
+[Chapter 08 - Technicalities: Functions, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_08)
+- Declarations and Definitions (variable, constant, fefault initialization)
+- Header Files
+- Scopes
+- Functions:
+  - Calls
+  - Returns
+  - Arguments (and argument checking, conversion)
+  - Ways To Pass Arguments:
+    - Pass-By-Value
+    - Pass-By-Const-Reference (const Type& varName)
+    - Pass-By-Reference (Type& varName)
+- Stack Of Activation Record (i.e. Stack)
+- constexpr Functions
+- Global Variables
+- Namespaces (defining, using declarations and directives)
+
 [Chapter 09 - Technicalities: Classes, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_09)<br><br>
 <br><br>
 
