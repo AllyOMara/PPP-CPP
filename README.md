@@ -75,7 +75,20 @@ ______________________
 - Global Variables
 - Namespaces (defining, using declarations and directives)
 
-[Chapter 09 - Technicalities: Classes, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_09)<br><br>
+[Chapter 09 - Technicalities: Classes, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_09)
+- User-Defined Types
+- Classes
+  - Members
+  - Interface
+  - Implementation (public: and private:)
+  - Copying
+  - Default constructors
+  - const member functions
+- Structs
+  - Member functions
+  - Constructors
+- Enumerators
+- Operator Overloading
 <br><br>
 
 
