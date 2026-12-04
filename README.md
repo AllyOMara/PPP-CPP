@@ -63,8 +63,7 @@ ______________________
 - Header Files
 - Scopes
 - Functions:
-  - Calls
-  - Returns
+  - Calls and Returns
   - Arguments (and argument checking, conversion)
   - Ways To Pass Arguments:
     - Pass-By-Value
@@ -89,6 +88,8 @@ ______________________
   - Constructors
 - Enumerators
 - Operator Overloading
+
+
 <br><br>
 
 
