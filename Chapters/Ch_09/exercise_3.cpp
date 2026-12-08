@@ -10,7 +10,7 @@
 class noNames{};
 
 
-class Name_pairs{
+class Name_pairs{  // Stores all (name, age) pairs as vectors
 public:
     vector<string> names{};
     vector<double> ages{};
@@ -20,7 +20,7 @@ public:
 };
 
 
-// Reads a series of names
+// Reads a series of names into the vector names
 void Name_pairs::read_names() {
     string name;
     const string endNames = "|";
@@ -35,7 +35,7 @@ void Name_pairs::read_names() {
 }
 
 
-// Prompts the user for an age for each name
+// Prompts the user for an age for each name into the vector ages
 void Name_pairs::read_ages() {
     double age;
     const string endAges = "|";
@@ -55,7 +55,8 @@ void Name_pairs::sortPairs() {
     vector<double> tempAges = ages;
     ages = {};
     int lenNames = names.size();
-    sort(names);
+    sort(names);  // Alphabetical sorting
+    // Fixing the arrangement of ages to match names
     for (int i = 0; i < lenNames; ++i) {
         string targetName = names[i];
         for (int j = 0; j < lenNames; ++j) {
@@ -80,14 +81,15 @@ void operator<<(ostream& os, const Name_pairs& pair) {
 int main()
 try {
     Name_pairs answer;
-    answer.read_names();
-    answer.read_ages();
+    answer.read_names();  // Get names
+    answer.read_ages();  // Get ages
     cout << answer;
-    answer.sortPairs();
+    answer.sortPairs();  // Sort alphabetically
     cout << answer;
-    keep_window_open();
+    keep_window_open();  // To see the result
 }
 catch (noNames) {
+    // Insist on at least one name
     cerr << "No names were inputted. Please input at least one name." << endl;
     main();
 }
