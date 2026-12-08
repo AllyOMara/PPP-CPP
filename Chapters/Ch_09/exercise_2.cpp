@@ -19,9 +19,11 @@ private:
 public:
     void read_names();
     void read_ages();
+    void print();
 };
 
 
+// Reads a series of names
 void Name_pairs::read_names() {
     string name;
     const string endNames = "|";
@@ -35,12 +37,13 @@ void Name_pairs::read_names() {
 }
 
 
+// Prompts the user for an age for each name
 void Name_pairs::read_ages() {
-    int numNames = size(names);
     double age;
     const string endAges = "|";
-    cout << "Please enter all ages, in order or their corresponding name, below.\n";
-    while (size(ages) < numNames) {  // Only reads as many ages as the number of names
+    cout << "Please enter the ages of all people below.\n";
+    for (string name : names) {
+        cout << "Age of " << name << ": ";
         cin >> age;
         ages.push_back(age);
     }
@@ -48,9 +51,23 @@ void Name_pairs::read_ages() {
 }
 
 
+// Prints out all (name[i], age[i]) pairs
+void Name_pairs::print() {
+    for (int i = 0; i < names.size(); ++i) {
+        cout << "(" << names[i] << ", " << ages[i] << ")" << endl;
+    }
+}
+
+
+// Sorts names into alphabetical order and reorganizes ages to match
+void sort() {}
+
+
+
 int main() {
     Name_pairs answer;
     answer.read_names();
     answer.read_ages();
+    answer.print();
     keep_window_open();
 }
