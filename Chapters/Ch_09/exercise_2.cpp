@@ -12,6 +12,9 @@
 #include "std_lib_facilities.h"
 
 
+class noNames{};
+
+
 class Name_pairs{
 private:
     vector<string> names{};
@@ -20,6 +23,7 @@ public:
     void read_names();
     void read_ages();
     void print();
+    void sortPairs();
 };
 
 
@@ -33,6 +37,7 @@ void Name_pairs::read_names() {
         names.push_back(name);
         cin >> name;
     }
+    if (names.size() <= 0) {throw noNames{};}  // No names inputted
     cout << endl;
 }
 
@@ -60,14 +65,38 @@ void Name_pairs::print() {
 
 
 // Sorts names into alphabetical order and reorganizes ages to match
-void sort() {}
+void Name_pairs::sortPairs() {
+    vector<string> tempNames = names;
+    vector<double> tempAges = ages;
+    ages = {};
+    int lenNames = names.size();
+    sort(names);
+    for (int i = 0; i < lenNames; ++i) {
+        string targetName = names[i];
+        for (int j = 0; j < lenNames; ++j) {
+            string refName = tempNames[j];
+            if (refName == targetName) {ages.push_back(tempAges[j]);}
+        }
+    }
+    cout << "SORTED" << endl;
+}
 
 
-
-int main() {
+int main()
+try {
     Name_pairs answer;
     answer.read_names();
     answer.read_ages();
     answer.print();
+    answer.sortPairs();
+    answer.print();
     keep_window_open();
+}
+catch (noNames) {
+    cerr << "No names were inputted. Please input at least one name." << endl;
+    main();
+}
+catch (...) {
+    cerr << "Something went wrong." << endl;
+    main();
 }
