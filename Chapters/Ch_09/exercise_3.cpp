@@ -100,7 +100,6 @@ bool operator!=(const Name_pairs& pair1, const Name_pairs& pair2) {
 }
 
 
-
 int main()
 try {
     Name_pairs answer;
