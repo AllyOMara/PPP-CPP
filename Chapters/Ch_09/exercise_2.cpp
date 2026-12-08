@@ -18,6 +18,7 @@ private:
     vector<double> ages{};
 public:
     void read_names();
+    void read_ages();
 };
 
 
@@ -30,11 +31,26 @@ void Name_pairs::read_names() {
         names.push_back(name);
         cin >> name;
     }
+    cout << endl;
+}
+
+
+void Name_pairs::read_ages() {
+    int numNames = size(names);
+    double age;
+    const string endAges = "|";
+    cout << "Please enter all ages, in order or their corresponding name, below.\n";
+    while (size(ages) < numNames) {  // Only reads as many ages as the number of names
+        cin >> age;
+        ages.push_back(age);
+    }
+    cout << endl;
 }
 
 
 int main() {
     Name_pairs answer;
     answer.read_names();
+    answer.read_ages();
     keep_window_open();
 }
