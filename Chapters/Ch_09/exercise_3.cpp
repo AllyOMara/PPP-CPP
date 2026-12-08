@@ -78,6 +78,17 @@ void operator<<(ostream& os, const Name_pairs& pair) {
 }
 
 
+bool operator==(const Name_pairs& pair1, const Name_pairs& pair2) {
+    int pair1Size = pair1.ages.size();
+    if (pair1Size != pair2.ages.size()) {return false;}
+    for (int i = 0; i < pair1Size; ++i) {
+        if (pair1.names[i] != pair2.names[i]) {return false;}  // Not equal
+        if (pair1.ages[i] != pair2.ages[i]) {return false;}  // Not equal
+    }
+    return true;  // Equal: only returns this if no 'mismatches' are found
+}
+
+
 int main()
 try {
     Name_pairs answer;
