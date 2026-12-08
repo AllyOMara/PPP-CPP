@@ -1,6 +1,6 @@
 /*
     Replace Name_pair::print() with a (global) operator << and define == and !=
-    for Name_pairs (From exercise 2).
+    for Name_pairs (Name_pairs is from exercise 2).
 */
 
 
@@ -67,13 +67,13 @@ void Name_pairs::sortPairs() {
 }
 
 
-ostream& operator<<(ostream& os, Name_pairs pair) {
+// Output all (name, age) pairs (one per line)
+void operator<<(ostream& os, const Name_pairs& pair) {
     const vector<string>& namesList = pair.names;
     const vector<double>& agesList = pair.ages;
     for (int i = 0; i < namesList.size(); ++i) {
-        cout << "(" << namesList[i] << ", " << agesList[i] << ")" << endl;
+        os << "(" << namesList[i] << ", " << agesList[i] << ")" << endl;  // Output as (name, age) pair
     }
-    return os;  // Fix return statement: how to do this?
 }
 
 
