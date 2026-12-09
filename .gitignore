@@ -42,3 +42,6 @@
 
 # header files
 *.h
+
+# folders
+/.vs
