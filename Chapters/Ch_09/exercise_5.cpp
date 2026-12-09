@@ -11,6 +11,7 @@
 
 
 class invalidISBN{};
+class invalidCheckedOutStatus{};
 
 
 class Book {
@@ -68,15 +69,17 @@ bool isNumberOrLetter(const char& ch) {
 }
 
 
-void getISBN(string& ISBN) {
+string getISBN() {
     /*
         ISBN numbers are in the form n-n-n-x, where n is an integer and x is a
         digit or a letter.
     */
+    string ISBN;
     string n1;
     string n2;
     string n3;
     string x;
+
     // Get n1
     char ch = cin.get();
     while (isNumber(ch)) {n1 += ch; ch = cin.get();}
@@ -102,19 +105,83 @@ void getISBN(string& ISBN) {
     ISBN += n3;
     ISBN += "-";
     ISBN += x;
+    return ISBN;
+}
+
+
+string getDetail() {
+    string detail = "";
+    char ch = cin.get();
+    while (ch != '|') {  // While the title is being read
+        detail += ch;
+        ch = cin.get();
+    }
+    return detail;
+}
+
+
+Date getDate() {
+    int bookYear;
+    int bookMonth;
+    int day;
+    cout << "Year of copyright: ";  // Year
+    cin >> bookYear;
+    Year year = Year(bookYear);
+    cout << "Month of copyright: ";  // Month
+    cin >> bookMonth;
+    Month month = Month(bookMonth);
+    cout << "Day (i.e. 1, 2, etc.) of copyright: ";  // Day
+    cin >> day;
+    Date copyrightDate(year, month, day);
+    return copyrightDate;
+}
+
+
+bool checkCheckedOut() {
+    char ch;
+    cout << "Checkout status? ('c' if checked out, 'n' if available) ";
+    cin >> ch;
+    switch (ch) {
+        case 'c': return true;
+        case 'n': return false;
+        default: throw invalidCheckedOutStatus{};
+    }
+}
+
+
+Book getBook() {
+    cout << "Please enter the book's ISBN. ";  // ISBN
+    string ISBN = getISBN();
+
+    cout << "Please enter the book's title. Terminate the input with '|'. ";  // Title
+    string title = getDetail();
+
+    cout << "Please enter the book's author. Terminate the input with '|'. ";  // Author
+    string author = getDetail();
+
+    Date copyrightDate = getDate();  // Get the date
+
+    bool checkedOut = checkCheckedOut();
+    
+    // Make the book
+    Book book(ISBN, title, author, copyrightDate, checkedOut);
+    return book;
 }
 
 
 int main()
 try {
-    string ISBN;
-    getISBN(ISBN);
+    Book newBook = getBook();
     keep_window_open();
     return 1;
 }
 catch (invalidISBN) {
     cerr << "Invalid inputted ISBN." << endl;
     cerr << "Please input a valid ISBN using the format n-n-n-x, where n is an integer and x is a digit or a letter." << endl;
+    main();
+}
+catch (invalidCheckedOutStatus){
+    cerr << "Invalid checkout status." << endl;
     main();
 }
 catch (...) {
