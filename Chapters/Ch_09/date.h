@@ -18,7 +18,7 @@ private:
 // simple Date (use Month type)
 class Date {
 public:
-    Date(Year y, int m, int d) : y{y}, m{m}, d{d} {}; // check for valid date and initialize
+    Date(Year y, Month m, int d) : y{y}, m{m}, d{d} {}; // check for valid date and initialize
     Year year() const {return y;}
     Month month() const {return m;}
     int day() const {return d;}
