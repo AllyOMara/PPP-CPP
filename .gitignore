@@ -43,5 +43,10 @@
 # header files
 *.h
 
-# folders
+# folders / files
 /.vs
+/PPP-CPP/x64/Debug
+*.sln
+*.vcxproj
+*.filters
+*.user
