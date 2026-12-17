@@ -10,12 +10,13 @@
 
 
 class invalidISBN{};
+class invalidGenre{};
 class invalidCheckedOutStatus{};
 
 
 enum class Genre 
 {
-    fiction = 1, nonfiction, periodical, biography, children
+    fiction, nonfiction, periodical, biography, children
 };
 
 
@@ -181,9 +182,22 @@ bool checkCheckedOut() {
     }
 }
 
-
 Genre getGenre() {
-    
+    char genre;
+    constexpr char fiction = 'f';
+    constexpr char children = 'c';
+    constexpr char biography = 'b';
+    constexpr char nonfiction = 'n';
+    constexpr char periodical = 'p';
+    cout << "Please enter the book's genre. "
+         << "The genre can be either (f)iction, (n)onfiction, (p)eriodical, (b)iography, or (c)hildren. ";
+    cin >> genre;
+    if (genre == fiction) {return Genre{0};}
+    else if (genre == children) {return Genre{4};}
+    else if (genre == biography) {return Genre{3};}
+    else if (genre == nonfiction) {return Genre{1};}
+    else if (genre == periodical) {return Genre{2};}
+    else {throw invalidGenre{};}
 }
 
 
@@ -205,7 +219,7 @@ Book getBook() {
     Genre bookGenre = getGenre();
     
     // Make the book
-    Book book(ISBN, title, author, copyrightDate, checkedOut);
+    Book book(ISBN, title, author, copyrightDate, checkedOut, bookGenre);
     cout << book;
     return book;
 }
@@ -222,8 +236,12 @@ catch (invalidISBN) {
     cerr << "Please input a valid ISBN using the format n-n-n-x, where n is an integer and x is a digit or a letter." << endl;
     main();
 }
-catch (invalidCheckedOutStatus){
+catch (invalidCheckedOutStatus) {
     cerr << "Invalid checkout status." << endl;
+    main();
+}
+catch (invalidGenre) {
+    cerr << "Invalid genre." << endl;
     main();
 }
 catch (...) {
