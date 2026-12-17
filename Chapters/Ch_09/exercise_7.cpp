@@ -79,7 +79,7 @@ bool isNumber(const char& ch) {
 
 
 bool isNumberOrLetter(const char& ch) {
-    switch (ch) {
+    switch (ch) {  // Check numbers
         case '0':
         case '1':
         case '2':
@@ -94,7 +94,7 @@ bool isNumberOrLetter(const char& ch) {
         default:
             break;
     }
-    if (isalpha(ch)) {
+    if (isalpha(ch)) {  // Check letters
         return true;
     }
     return false;
@@ -144,7 +144,7 @@ string getISBN() {
 string getDetail() {
     string detail = "";
     char ch = cin.get();
-    while (ch != '|') {  // While the title is being read
+    while (ch != '|') {  // While the detail is being read
         if (ch != '\n') {
             detail += ch;
         }
@@ -182,6 +182,7 @@ bool checkCheckedOut() {
     }
 }
 
+
 Genre getGenre() {
     char genre;
     constexpr char fiction = 'f';
@@ -199,7 +200,6 @@ Genre getGenre() {
     else if (genre == periodical) {return Genre{2};}
     else {throw invalidGenre{};}
 }
-
 
 
 Book getBook() {
