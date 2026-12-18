@@ -33,6 +33,7 @@ public:
     Book() : ISBN{"123-456-789-A"}, title{"Test Title"}, author{"Test Author"}, copyrightDate{Date()}, checkedOut{true}, bookGenre{Genre{0}} {};
     void getISBN();
     void getDate();
+    void constructBook();
     void getTitle();
     void getGenre();
     void getAuthor();
@@ -159,23 +160,16 @@ void Book::getGenre() {
 }
 
 
-Book getBook() {
+void Book::constructBook() {
     Book book;
     book.getISBN();
-
     book.getTitle();
-
     book.getAuthor();
-
     book.getDate();  // Get the copyright date
-
     book.getCheckedOutStatus();
-
     book.getGenre();
-    
     // Make the book
     cout << book;
-    return book;
 }
 
 
@@ -247,12 +241,10 @@ bool isNumberOrLetter(const char& ch) {
 }
 
 
-
-
-
 int main()
 try {
-    Book newBook = getBook();
+    Book newBook;
+    newBook.constructBook();
     keep_window_open();
     return 1;
 }
