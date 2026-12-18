@@ -30,7 +30,153 @@ public:
     Genre bookGenre;
     Book(string ISBN, string title, string author, Date copyrightDate, bool checkedOut, Genre bookGenre) :
     ISBN{ISBN}, title{title}, author{author}, copyrightDate{copyrightDate}, checkedOut{checkedOut}, bookGenre{bookGenre} {};
+    Book() : ISBN{"123-456-789-A"}, title{"Test Title"}, author{"Test Author"}, copyrightDate{Date()}, checkedOut{true}, bookGenre{Genre{0}} {};
+    void getISBN();
+    void getDate();
+    void getTitle();
+    void getGenre();
+    void getAuthor();
+    void getCheckedOutStatus();
 };
+
+
+void Book::getISBN() {
+    /*
+        ISBN numbers are in the form n-n-n-x, where n is an integer and x is a
+        digit or a letter.
+    */
+    string n1;
+    string n2;
+    string n3;
+    string x;
+
+    cout << "Please enter the book's ISBN. ";  // ISBN
+    // Get n1
+    char ch = cin.get();
+    while (isNumber(ch)) {n1 += ch; ch = cin.get();}
+    if (ch != '-') {throw invalidISBN{};}
+    // Get n2
+    ch = cin.get();
+    while (isNumber(ch)) {n2 += ch; ch = cin.get();}
+    if (ch != '-') {throw invalidISBN{};}
+    // Get n3
+    ch = cin.get();
+    while (isNumber(ch)) {n3 += ch; ch = cin.get();}
+    if (ch != '-') {throw invalidISBN{};}
+    // Get x
+    ch = cin.get();
+    if (!isNumberOrLetter(ch)) {throw invalidISBN{};}
+    x = ch;
+
+    // 'Make' final ISBN
+    ISBN = "";  // Reset ISBN to empty string
+    ISBN += n1;
+    ISBN += "-";
+    ISBN += n2;
+    ISBN += "-";
+    ISBN += n3;
+    ISBN += "-";
+    ISBN += x;
+}
+
+
+string getDetail();
+
+
+void Book::getTitle() {
+    cout << "Please enter the book's title. Terminate the input with '|'. ";
+    title = getDetail();
+}
+
+
+void Book::getAuthor() {
+    cout << "Please enter the book's author. Terminate the input with '|'. ";  // Author
+    author = getDetail();
+}
+
+
+void Book::getDate() {
+    int bookYear;
+    int bookMonth;
+    int day;
+
+    cout << "Year of copyright: ";  // Year
+    cin >> bookYear;
+    Year year = Year(bookYear);
+
+    cout << "Month of copyright: ";  // Month
+    cin >> bookMonth;
+    Month month = Month(bookMonth);
+
+    cout << "Day (i.e. 1, 2, etc.) of copyright: ";  // Day
+    cin >> day;
+
+    copyrightDate = Date(year, month, day);  // Update copyright date
+}
+
+
+string getDetail() {
+    string detail = "";
+    char ch = cin.get();
+    while (ch != '|') {  // While the detail is being read
+        if (ch != '\n') {
+            detail += ch;
+        }
+        ch = cin.get();
+    }
+    return detail;
+}
+
+
+void Book::getCheckedOutStatus() {
+    char ch;
+    cout << "Checkout status? ('c' if checked out, 'n' if available) ";
+    cin >> ch;
+    switch (ch) {
+        case 'c': checkedOut = true;
+        case 'n': checkedOut = false;
+        default: throw invalidCheckedOutStatus{};
+    }
+}
+
+
+void Book::getGenre() {
+    char genre;
+    constexpr char fiction = 'f';
+    constexpr char children = 'c';
+    constexpr char biography = 'b';
+    constexpr char nonfiction = 'n';
+    constexpr char periodical = 'p';
+    cout << "Please enter the book's genre. "
+         << "The genre can be either (f)iction, (n)onfiction, (p)eriodical, (b)iography, or (c)hildren. ";
+    cin >> genre;
+    if (genre == fiction) {bookGenre = Genre{0};}
+    else if (genre == children) {bookGenre = Genre{4};}
+    else if (genre == biography) {bookGenre = Genre{3};}
+    else if (genre == nonfiction) {bookGenre = Genre{1};}
+    else if (genre == periodical) {bookGenre = Genre{2};}
+    else {throw invalidGenre{};}
+}
+
+
+Book getBook() {
+    Book book;
+    book.getISBN();
+
+    book.getTitle();
+
+    book.getAuthor();
+
+    book.getDate();  // Get the copyright date
+
+    book.getCheckedOutStatus();
+
+    book.getGenre();
+    
+    // Make the book
+    cout << book;
+    return book;
+}
 
 
 bool operator==(const Book& book1, const Book& book2)
@@ -101,128 +247,7 @@ bool isNumberOrLetter(const char& ch) {
 }
 
 
-string getISBN() {
-    /*
-        ISBN numbers are in the form n-n-n-x, where n is an integer and x is a
-        digit or a letter.
-    */
-    string ISBN;
-    string n1;
-    string n2;
-    string n3;
-    string x;
 
-    // Get n1
-    char ch = cin.get();
-    while (isNumber(ch)) {n1 += ch; ch = cin.get();}
-    if (ch != '-') {throw invalidISBN{};}
-    // Get n2
-    ch = cin.get();
-    while (isNumber(ch)) {n2 += ch; ch = cin.get();}
-    if (ch != '-') {throw invalidISBN{};}
-    // Get n3
-    ch = cin.get();
-    while (isNumber(ch)) {n3 += ch; ch = cin.get();}
-    if (ch != '-') {throw invalidISBN{};}
-    // Get x
-    ch = cin.get();
-    if (!isNumberOrLetter(ch)) {throw invalidISBN{};}
-    x = ch;
-
-    // 'Make' final ISBN
-    ISBN += n1;
-    ISBN += "-";
-    ISBN += n2;
-    ISBN += "-";
-    ISBN += n3;
-    ISBN += "-";
-    ISBN += x;
-    return ISBN;
-}
-
-
-string getDetail() {
-    string detail = "";
-    char ch = cin.get();
-    while (ch != '|') {  // While the detail is being read
-        if (ch != '\n') {
-            detail += ch;
-        }
-        ch = cin.get();
-    }
-    return detail;
-}
-
-
-Date getDate() {
-    int bookYear;
-    int bookMonth;
-    int day;
-    cout << "Year of copyright: ";  // Year
-    cin >> bookYear;
-    Year year = Year(bookYear);
-    cout << "Month of copyright: ";  // Month
-    cin >> bookMonth;
-    Month month = Month(bookMonth);
-    cout << "Day (i.e. 1, 2, etc.) of copyright: ";  // Day
-    cin >> day;
-    Date copyrightDate(year, month, day);
-    return copyrightDate;
-}
-
-
-bool checkCheckedOut() {
-    char ch;
-    cout << "Checkout status? ('c' if checked out, 'n' if available) ";
-    cin >> ch;
-    switch (ch) {
-        case 'c': return true;
-        case 'n': return false;
-        default: throw invalidCheckedOutStatus{};
-    }
-}
-
-
-Genre getGenre() {
-    char genre;
-    constexpr char fiction = 'f';
-    constexpr char children = 'c';
-    constexpr char biography = 'b';
-    constexpr char nonfiction = 'n';
-    constexpr char periodical = 'p';
-    cout << "Please enter the book's genre. "
-         << "The genre can be either (f)iction, (n)onfiction, (p)eriodical, (b)iography, or (c)hildren. ";
-    cin >> genre;
-    if (genre == fiction) {return Genre{0};}
-    else if (genre == children) {return Genre{4};}
-    else if (genre == biography) {return Genre{3};}
-    else if (genre == nonfiction) {return Genre{1};}
-    else if (genre == periodical) {return Genre{2};}
-    else {throw invalidGenre{};}
-}
-
-
-Book getBook() {
-    cout << "Please enter the book's ISBN. ";  // ISBN
-    string ISBN = getISBN();
-
-    cout << "Please enter the book's title. Terminate the input with '|'. ";  // Title
-    string title = getDetail();
-
-    cout << "Please enter the book's author. Terminate the input with '|'. ";  // Author
-    string author = getDetail();
-
-    Date copyrightDate = getDate();  // Get the date
-
-    bool checkedOut = checkCheckedOut();
-
-    Genre bookGenre = getGenre();
-    
-    // Make the book
-    Book book(ISBN, title, author, copyrightDate, checkedOut, bookGenre);
-    cout << book;
-    return book;
-}
 
 
 int main()
