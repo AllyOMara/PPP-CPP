@@ -19,6 +19,7 @@ private:
 class Date {
 public:
     Date(Year y, Month m, int d) : y{y}, m{m}, d{d} {}; // check for valid date and initialize
+    Date() : y{Year(1990)}, m{Month{12}}, d{1} {};
     Year year() const {return y;}
     Month month() const {return m;}
     int day() const {return d;}
