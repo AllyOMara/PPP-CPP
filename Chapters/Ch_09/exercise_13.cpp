@@ -17,6 +17,8 @@ private:
 public:
     Rational(int n, int d) : numerator{n}, denominator{d} {};
     Rational() : numerator{1}, denominator{1} {};
+    void updateNumerator(int newNumerator) {numerator = newNumerator;}
+    void updateDenominator(int newDenominator) {denominator = newDenominator;}
     int getDenominator() const {return denominator;}
     int getNumerator() const {return numerator;}
     double getDouble() const {return numerator / denominator;}
