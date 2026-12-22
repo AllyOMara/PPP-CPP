@@ -19,11 +19,14 @@ class Patron
 {
 private:
     string userName;
-    int cardNum;
+    string cardNum;
     int fee;  // Owed library fee(s)
 public:
+    Patron(string u, string c, int f) : userName{u}, cardNum{c}, fee{f} {};  // Constructor
+    Patron() : userName{"John Doe"}, cardNum{"012345678"}, fee{0} {};  // Default constructor
+
     string getUserName() const {return userName;}
-    int getCardNumber() const {return cardNum;}
+    string getCardNumber() const {return cardNum;}
     int getFee() const {return fee;}
     bool checkFee() const {if (fee != 0) {return true;} else {return false;}};  // True if there is a fee
 };
