@@ -29,4 +29,5 @@ public:
     string getCardNumber() const {return cardNum;}
     int getFee() const {return fee;}
     bool checkFee() const {if (fee != 0) {return true;} else {return false;}};  // True if there is a fee
+    void setFee(int newFee) {fee = newFee;}
 };
