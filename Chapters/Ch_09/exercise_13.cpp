@@ -17,7 +17,6 @@ private:
 public:
     Rational(int n, int d) : numerator{n}, denominator{d} {};
     Rational() : numerator{1}, denominator{1} {};
-
     int getDenominator() const {return denominator;}
     int getNumerator() const {return numerator;}
     double getDouble() const {return numerator / denominator;}
@@ -28,7 +27,7 @@ public:
 Rational operator+(const Rational& num1, const Rational& num2)
 {
     int newDenominator = num1.getDenominator() * num2.getDenominator();
-    int newNumerator = (num2.getDenominator() * num1.getNumerator()) + (num1.getNumerator() * num2.getNumerator());
+    int newNumerator = (num2.getDenominator() * num1.getNumerator()) + (num1.getDenominator() * num2.getNumerator());
     return Rational(newNumerator, newDenominator);
 }
 
@@ -44,6 +43,15 @@ Rational operator-(const Rational& num1, const Rational& num2)
 
 // Multiplication
 Rational operator*(const Rational& num1, const Rational& num2)
+{
+    int newDenominator = num1.getDenominator() * num2.getDenominator();
+    int newNumerator = num1.getNumerator() * num2.getNumerator();
+    return Rational(newNumerator, newDenominator);
+}
+
+
+// Division
+Rational operator/(const Rational& num1, const Rational& num2)
 {
     int newDenominator = num1.getDenominator() * num2.getDenominator();
     int newNumerator = num1.getNumerator() * num2.getNumerator();
