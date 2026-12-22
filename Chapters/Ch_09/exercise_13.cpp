@@ -57,3 +57,13 @@ Rational operator/(const Rational& num1, const Rational& num2)
     int newNumerator = num1.getNumerator() * num2.getNumerator();
     return Rational(newNumerator, newDenominator);
 }
+
+
+// Check for equality
+bool operator==(const Rational& num1, const Rational& num2)
+{
+    double double1 = num1.getDouble();
+    double double2 = num2.getDouble();
+    if (double1 == double2) {return true;}
+    else {return false;}
+}
