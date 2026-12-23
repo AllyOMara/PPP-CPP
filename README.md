@@ -11,7 +11,7 @@ ______________________
 <br>
 
 > [!IMPORTANT]
-> Please add [std_lib_facilities.h](https://github.com/AllyOMara/PPP-CPP/tree/main/Libraries) into the desired directory (Ch_02, Ch_03, etc.) to compile files.
+> Please add [std_lib_facilities.h](https://github.com/AllyOMara/PPP-CPP/blob/main/Libraries%20or%20Header%20Files/std_lib_facilities.h) or [other header files](https://github.com/AllyOMara/PPP-CPP/tree/main/Libraries%20or%20Header%20Files) into the desired directory (Ch_02, Ch_03, etc.) to compile files.
 <br>
 
 ## Chapters
@@ -89,7 +89,16 @@ ______________________
 - Enumerators
 - Operator Overloading
 
-
+[Chapter 10 - Input and Output Streams]()
+- Files
+  - Opening a file
+  - Reading a file (structured and unstructured)
+  - Writing to a file
+- Input and Output
+  - User-defined output operators
+  - Error handling
+  - Standard input loops
+  - Reading a single value
 <br><br>
 
 
