@@ -11,7 +11,7 @@ ______________________
 <br>
 
 > [!IMPORTANT]
-> Please add [std_lib_facilities.h](https://github.com/AllyOMara/PPP-CPP/tree/main/Libraries) into the desired directory (Ch_02, Ch_03, etc.) to compile files.
+> Please add [std_lib_facilities.h](https://github.com/AllyOMara/PPP-CPP/blob/main/Libraries%20or%20Header%20Files/std_lib_facilities.h) or [other header files](https://github.com/AllyOMara/PPP-CPP/tree/main/Libraries%20or%20Header%20Files) into the desired directory (Ch_02, Ch_03, etc.) to compile files.
 <br>
 
 ## Chapters
