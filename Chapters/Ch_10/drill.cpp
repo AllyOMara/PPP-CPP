@@ -17,33 +17,43 @@ public:
     Point(int x, int y) : x{x}, y{y} {};
     int getX() const {return x;}
     int getY() const {return y;}
-    int updateX(int newX) {x = newX;}
-    int updateY(int newY) {y = newY;}
+    void updateX(int newX) {x = newX;}
+    void updateY(int newY) {y = newY;}
 };
 
 
 // Step 2
-Point operator>>(istream& is, Point p)
+istream& operator>>(istream& is, Point& p)
 {
     int x;
     int y;
+    char comma;
+    char openBracket;
+    char closeBracket;
 
-    char openBracket = cin.get();
+    cin >> openBracket;  // cin to avoid spaces / newline errors (same with comma and closeBracket below)
     if (openBracket != '(') {error("Missing open bracket for point. ");}
     cin >> x;
-    char comma = cin.get();
+    cin >> comma;
     if (comma != ',') {error("Missing comma for point. ");}
     cin >> y;
-    char closeBracket = cin.get();
+    cin >> closeBracket;
     if (closeBracket != ')') {error("Missing close bracket for point. ");}
 
-    return Point(x, y);
+    p.updateX(x);
+    p.updateY(y);
+    return is;
 }
 
 
 int main() {
     Point p;
-    cin >> p;
+    vector<Point> original_points;
+    for (int i = 0; i < 7; ++i) {
+        cin >> p;
+        original_points.push_back(p);
+    }
+
     keep_window_open();
     return 1;
 }
