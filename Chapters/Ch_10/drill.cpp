@@ -1,12 +1,12 @@
 /*
-    Start a program to work with points (see section 10.4). The data type point
-    has two coordinate members x and y.
+    See page 376 for details.
 */
 
 
 #include "std_lib_facilities.h"
 
 
+// Step 1
 class Point
 {
 private:
@@ -20,3 +20,30 @@ public:
     int updateX(int newX) {x = newX;}
     int updateY(int newY) {y = newY;}
 };
+
+
+// Step 2
+Point operator>>(istream& is, Point p)
+{
+    int x;
+    int y;
+
+    char openBracket = cin.get();
+    if (openBracket != '(') {error("Missing open bracket for point. ");}
+    cin >> x;
+    char comma = cin.get();
+    if (comma != ',') {error("Missing comma for point. ");}
+    cin >> y;
+    char closeBracket = cin.get();
+    if (closeBracket != ')') {error("Missing close bracket for point. ");}
+
+    return Point(x, y);
+}
+
+
+int main() {
+    Point p;
+    cin >> p;
+    keep_window_open();
+    return 1;
+}
