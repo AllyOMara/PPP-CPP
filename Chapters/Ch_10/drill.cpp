@@ -46,13 +46,39 @@ istream& operator>>(istream& is, Point& p)
 }
 
 
-int main() {
+// Step 3
+ostream& operator <<(ostream& os, Point & p)
+{
+    return os << "(" << p.getX() << "," << p.getY() << ")";
+}
+
+
+void printPoints(const vector<Point>& v) {
+    for (int i = 0; i < v.size(); ++i) {
+        Point p = v[i];
+        if (i == 0) {cout << "[" << p << ", ";}  // First Point
+        else if (i == v.size() - 1) {cout << p << "]" << endl;}  // Last Point
+        else {cout << p << ", ";}  // All other points
+    }
+}
+
+
+vector<Point> getPoints() {
+    constexpr int maxPoints = 7;
     Point p;
     vector<Point> original_points;
-    for (int i = 0; i < 7; ++i) {
+    for (int i = 0; i < maxPoints; ++i) {
         cin >> p;
         original_points.push_back(p);
     }
+    return original_points;
+}
+
+
+
+int main() {
+    vector<Point> original_points = getPoints();
+    printPoints(original_points);
 
     keep_window_open();
     return 1;
