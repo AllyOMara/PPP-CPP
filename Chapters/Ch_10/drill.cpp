@@ -64,6 +64,7 @@ void writePointsToFile(const vector<Point>& v) {
 }
 
 
+// Step 3
 void printPoints(const vector<Point>& v) {
     for (int i = 0; i < v.size(); ++i) {
         Point p = v[i];
@@ -74,6 +75,7 @@ void printPoints(const vector<Point>& v) {
 }
 
 
+// Step 2
 vector<Point> getPoints() {
     constexpr int maxPoints = 2;
     Point p;
@@ -84,7 +86,6 @@ vector<Point> getPoints() {
     }
     return original_points;
 }
-
 
 
 int main() {
