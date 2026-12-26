@@ -53,6 +53,17 @@ ostream& operator <<(ostream& os, Point & p)
 }
 
 
+// Step 4
+void writePointsToFile(const vector<Point>& v) {
+    const string fileName = "mydata.txt";
+    ofstream ost {fileName};
+    if (!ost) {error("Can't open output file ", fileName);}
+    for (Point p : v) {
+        ost << '(' << p.getX() << ',' << p.getY() << ')' << endl;
+    }
+}
+
+
 void printPoints(const vector<Point>& v) {
     for (int i = 0; i < v.size(); ++i) {
         Point p = v[i];
@@ -64,7 +75,7 @@ void printPoints(const vector<Point>& v) {
 
 
 vector<Point> getPoints() {
-    constexpr int maxPoints = 7;
+    constexpr int maxPoints = 2;
     Point p;
     vector<Point> original_points;
     for (int i = 0; i < maxPoints; ++i) {
@@ -79,6 +90,7 @@ vector<Point> getPoints() {
 int main() {
     vector<Point> original_points = getPoints();
     printPoints(original_points);
+    writePointsToFile(original_points);
 
     keep_window_open();
     return 1;
