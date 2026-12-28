@@ -30,7 +30,6 @@ istream& operator>>(istream& is, Point& p)
     char comma;
     char openBracket;
     char closeBracket;
-
     cin >> openBracket;  // cin to avoid spaces / newline errors (same with comma and closeBracket below)
     if (openBracket != '(') {error("Missing open bracket for point. ");}
     cin >> x;
@@ -59,8 +58,23 @@ void writePointsToFile(const vector<Point>& v) {
     ofstream ost {fileName};
     if (!ost) {error("Can't open output file ", fileName);}
     for (Point p : v) {
-        ost << '(' << p.getX() << ',' << p.getY() << ')' << endl;
+        ost << '(' << p.getX() << ',' << p.getY() << ')';
     }
+}
+
+
+
+// Step 5
+vector<Point> readPointsFromFile() {
+    const string fileName = "mydata.txt";
+    vector<Point> processed_points;
+    Point newPoint;
+    ifstream ist {fileName};
+    if (!ist) {error("Can't open input file ", fileName);}
+    while (ist >> newPoint) {
+        processed_points.push_back(newPoint);
+    }
+    return processed_points;
 }
 
 
@@ -92,7 +106,7 @@ int main() {
     vector<Point> original_points = getPoints();
     printPoints(original_points);
     writePointsToFile(original_points);
-
+    vector<Point> processed_points = readPointsFromFile();
     keep_window_open();
     return 1;
 }
