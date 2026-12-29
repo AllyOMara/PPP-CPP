@@ -30,13 +30,13 @@ istream& operator>>(istream& is, Point& p)
     char comma;
     char openBracket;
     char closeBracket;
-    cin >> openBracket;  // cin to avoid spaces / newline errors (same with comma and closeBracket below)
+    is >> openBracket;  // cin to avoid spaces / newline errors (same with comma and closeBracket below)
     if (openBracket != '(') {error("Missing open bracket for point. ");}
-    cin >> x;
-    cin >> comma;
+    is >> x;
+    is >> comma;
     if (comma != ',') {error("Missing comma for point. ");}
-    cin >> y;
-    cin >> closeBracket;
+    is >> y;
+    is >> closeBracket;
     if (closeBracket != ')') {error("Missing close bracket for point. ");}
 
     p.updateX(x);
