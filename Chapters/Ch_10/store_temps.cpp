@@ -34,8 +34,7 @@ void writeReadings(vector<Reading> readings, string fileName) {
     ofstream ost {fileName};
     if (!ost) {error("Could not open output file ", fileName);}
     for (Reading reading : readings) {
-        ost << "(" << reading.hour << ","
-            << reading.temperature << ")";
+        ost << reading.hour << " " << reading.temperature << endl;
     }
 }
 
