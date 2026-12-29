@@ -99,7 +99,9 @@ vector<Point> getPoints() {
     constexpr int maxPoints = 2;
     Point p;
     vector<Point> original_points;
+    cout << "Please enter your points below." << endl;
     for (int i = 0; i < maxPoints; ++i) {
+        cout << "> ";
         cin >> p;
         original_points.push_back(p);
     }
@@ -112,6 +114,7 @@ int main() {
     printPoints(original_points);
     writePointsToFile(original_points);
     vector<Point> processed_points = readPointsFromFile();
+    printPoints(original_points);  // Step 6
     keep_window_open();
     return 1;
 }
