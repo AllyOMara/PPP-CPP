@@ -13,10 +13,13 @@ private:
     int x;
     int y;
 public:
+    // Constructors
     Point() : x{0}, y{0} {};
     Point(int x, int y) : x{x}, y{y} {};
+    // Returns ordinates
     int getX() const {return x;}
     int getY() const {return y;}
+    // Change ordinates
     void updateX(int newX) {x = newX;}
     void updateY(int newY) {y = newY;}
 };
@@ -39,6 +42,7 @@ istream& operator>>(istream& is, Point& p)
     is >> closeBracket;
     if (closeBracket != ')') {error("Missing close bracket for point. ");}
 
+    // Update x and y ordinates
     p.updateX(x);
     p.updateY(y);
     return is;
@@ -77,7 +81,6 @@ void writePointsToFile(const vector<Point>& v) {
     }
     ost << "|";  // Terminator
 }
-
 
 
 // Step 5
