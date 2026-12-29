@@ -109,6 +109,13 @@ void printPoints(const vector<Point>& v) {
 }
 
 
+// Step 7
+void checkVectorEquality(const vector<Point>& v1, const vector<Point>& v2) {
+    if (v1 == v2) {cout << "Both vectors are equal.";}
+    else {cout << "Something's wrong!";}
+}
+
+
 // Step 2
 vector<Point> getPoints() {
     constexpr int maxPoints = 2;
@@ -130,6 +137,7 @@ int main() {
     writePointsToFile(original_points);
     vector<Point> processed_points = readPointsFromFile();
     printPoints(original_points);  // Step 6
+    checkVectorEquality(original_points, processed_points);
     keep_window_open();
     return 1;
 }
