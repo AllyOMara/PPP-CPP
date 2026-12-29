@@ -17,13 +17,11 @@ ______________________
 ## Chapters
 [Chapter 02 - Hello, World!](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_02)
 - Compilation
-- Hello, World!
 - Output (cout)
 
 [Chapter 03 - Objects, Types, and Values](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_03)
 - Input (cin)
-- Variables
-- Types (string, int, double, char, bool)
+- Variables, Types
 - Operations (+, *, etc.)
 - Objects
 - Type Safety (safe and unsafe conversions)
@@ -31,7 +29,6 @@ ______________________
 [Chapter 04 - Computation](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_04)
 - constexpr
 - Operators (logic, etc.)
-- Conversions (e.g. int to double)
 - Statements (if, switch, while, for)
 - Functions (for organisation)
 - Vector (traversing, growing, types, etc.)
@@ -76,13 +73,7 @@ ______________________
 
 [Chapter 09 - Technicalities: Classes, etc.](https://github.com/AllyOMara/PPP-CPP/tree/main/Chapters/Ch_09)
 - User-Defined Types
-- Classes
-  - Members
-  - Interface
-  - Implementation (public: and private:)
-  - Copying
-  - Default constructors
-  - const member functions
+- Classes (including Members, Interface, Public and Private, Copying, Constructors, and Const Member Functions).
 - Structs
   - Member functions
   - Constructors
@@ -98,7 +89,6 @@ ______________________
   - User-defined output operators
   - Error handling
   - Standard input loops
-  - Reading a single value
 <br><br>
 
 
