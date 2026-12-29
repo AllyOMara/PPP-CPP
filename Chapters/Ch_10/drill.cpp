@@ -45,6 +45,21 @@ istream& operator>>(istream& is, Point& p)
 }
 
 
+// Step 7
+bool operator==(const vector<Point>& v1, const vector<Point>& v2)
+{
+    int v1Size = v1.size();
+    if (v1Size != v2.size()) {return false;}  // Can not be equal if the sizes are different
+    for (int i = 0; i < v1Size; ++i) {
+        Point v1Point = v1[i];
+        Point v2Point = v2[i];
+        if (v1Point.getX() != v2Point.getX()) {return false;}  // Check x ordinates
+        if (v1Point.getY() != v2Point.getY()) {return false;}  // Check y ordinates
+    }
+    return true;  // Only returns true if they pass all checks
+}
+
+
 // Step 3
 ostream& operator <<(ostream& os, Point & p)
 {
