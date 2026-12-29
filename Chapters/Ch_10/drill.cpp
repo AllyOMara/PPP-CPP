@@ -60,6 +60,7 @@ void writePointsToFile(const vector<Point>& v) {
     for (Point p : v) {
         ost << '(' << p.getX() << ',' << p.getY() << ')';
     }
+    ost << "|";  // Terminator
 }
 
 
@@ -68,11 +69,15 @@ void writePointsToFile(const vector<Point>& v) {
 vector<Point> readPointsFromFile() {
     const string fileName = "mydata.txt";
     vector<Point> processed_points;
+    char c;
     Point newPoint;
     ifstream ist {fileName};
     if (!ist) {error("Can't open input file ", fileName);}
     while (ist >> newPoint) {
         processed_points.push_back(newPoint);
+        ist >> c;
+        if (c == '|') {break;}
+        else {ist.unget();}
     }
     return processed_points;
 }
