@@ -9,37 +9,47 @@
 
 struct Reading {
     int hour;
+    char unit;
     double temperature;
-    Reading() : hour{0}, temperature{0} {};
-    Reading(int h, double t) : hour{h}, temperature{t} {};
+    Reading() : hour{0}, temperature{0}, unit{'f'} {};
+    Reading(int h, double t, char u) : hour{h}, temperature{t}, unit{u} {};
 };
 
 
 vector<Reading> readTemps(const string& fileName) {
     string line;
     int hour = 0;
+    char unit = 'f';
     int temperature = 0;
     vector<Reading> readings;
     ifstream ist {fileName};
     if (!ist) {error("Could not open input file ", fileName);}
-    while (getline(ist, line)) {
-        ist >> hour >> temperature;
-        readings.push_back(Reading(hour, temperature));
+    while (ist) {
+        ist >> hour >> temperature >> unit;
+        readings.push_back(Reading(hour, temperature, unit));
     }
     return readings;
 }
 
 
-vector<int> getTemps(const vector<Reading>& readings) {
-    vector<int> temps;
+double convertToFahrenheit(const int& temp) {
+    return (temp * 1.8) + 32;
+}
+
+
+vector<double> getTemps(const vector<Reading>& readings) {
+    vector<double> temps;
     for (Reading reading : readings) {
-        temps.push_back(reading.temperature);
+        double newTemp;
+        if (reading.unit == 'c') {newTemp = convertToFahrenheit(reading.temperature);}
+        else {newTemp = reading.temperature;}
+        temps.push_back(newTemp);
     }
     return temps;
 }
 
 
-double getMeanTemp(const vector<int>& temps) {
+double getMeanTemp(const vector<double>& temps) {
     int numTemps = temps.size();
     int sum = 0;
     for (int temp : temps) {sum += temp;}
@@ -47,7 +57,7 @@ double getMeanTemp(const vector<int>& temps) {
 }
 
 
-double getMedianTemp(vector<int> temps) {
+double getMedianTemp(vector<double> temps) {
     sort(temps);
     int numTemps = temps.size(); 
     int maxIndex = numTemps - 1;
@@ -66,7 +76,7 @@ double getMedianTemp(vector<int> temps) {
 void processTemps() {
     const string fileName = "raw_temps.txt";
     vector<Reading> readings = readTemps(fileName);
-    vector<int> temps = getTemps(readings);
+    vector<double> temps = getTemps(readings);
     double mean = getMeanTemp(temps);
     double median = getMedianTemp(temps);
     cout << "MEAN: " << mean << endl;
