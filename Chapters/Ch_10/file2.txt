@@ -1,0 +1,5 @@
+2 This is from file2.txt.
+2 This is the second line from file2.txt.
+2 Do you notice a pattern?
+2 I hope merged.txt can store all lines from both files!
+2 This is the last line.
